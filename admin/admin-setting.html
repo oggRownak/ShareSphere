@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Admin Profile</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <style>
+        * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        }
+        body {
+            padding: 50px;
+            font-family: 'Times New Roman', Times, serif;
+            background-color: #babcbe;
+            display: flex;
+            height: 100vh;
+        }
+        .sidebar {
+            width: 260px;
+            background-color: #1f2937;
+            color: white;
+            padding: 80px 30px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border-top-left-radius: 20px;
+            border-bottom-left-radius: 20px;
+            position: relative;
+        }
+        .sidebar .avatar {
+            width: 80px;
+            height: 80px;
+            background-color: #60a5fa;
+            border-radius: 50%;
+            overflow: hidden;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            font-weight: bold;
+            color: white;
+        }
+        .sidebar .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+        .sidebar .name {
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .sidebar .email {
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        .sidebar a {
+            color: white;
+            text-decoration: none;
+            margin: 12px 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            width: 100%;
+            font-size: 16px;
+        }
+        .sidebar a:hover {
+            color: #4781de;
+        }
+        .main-content {
+            flex: 1;
+            padding: 30px 40px;
+            background: white;
+            border-top-right-radius: 20px;
+            border-bottom-right-radius: 20px;
+            position: relative;
+        }
+        .back-btn {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 18px;
+            color: #1f2937;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .back-btn :hover {
+            color: #2563eb;
+        }
+        
+        h2 {
+            margin-bottom: 20px;
+            color: #1f2937;
+        }
+        label {
+            display: block;
+            margin-top: 15px;
+            color: #1f2937;
+            font-weight: 500;
+        }
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            margin-top: 5px;
+        }
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #1d4ed8;
+        }
+        #addAdminSection {
+            display: none;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <a href="../admin/Admin-dashboard.html" class="back-btn" style="align-self: flex-start;  margin-bottom: 20px;">
+            <i class="fas fa-arrow-left"></i> Back
+        </a>
+        <div class="avatar" id="adminInitial">
+            <img id="adminAvatarImg" src="../images/profile.jpg" alt="Admin" style="display: none;" />
+            <span id="adminInitialText">AD</span>
+        </div>
+        <div class="name" id="adminName">Admin</div>
+        <div class="email" id="adminEmail">admin@gmail.com</div>
+        <a href="#" onclick="toggleAddAdmin()"><i class="fas fa-user-plus"></i> Add New Admin</a>        
+        <a href="dashboard.html"><i class="fas fa-home"></i> Home</a>
+        <a href="/login.html"><i class="fas fa-sign-out-alt"></i> Logout</a>
+    </div>
+
+    <div class="main-content">
+        <div id="profileSection">
+            <h2>Profile</h2>
+            <label>Select Image:</label>
+            <input type="file" id="adminImage" />
+            <label>Change Name:</label>
+            <input type="text" id="adminUsername" placeholder="Enter Admin Name" />
+            <label>Change Password:</label>
+            <input type="password" id="adminPassword" placeholder="Enter Password" />
+            <button onclick="updateAdminProfile()">Update</button>
+        </div>
+
+        <div id="addAdminSection">
+            <h2 style="margin-top: 40px;">Add New Admin</h2>
+            
+            <label>New Admin Username:</label>
+            <input type="text" id="newAdminUsername" placeholder="Enter username" />
+
+            <label>New Admin Email:</label>
+            <input type="email" id="newAdminEmail" placeholder="Enter email" />
+
+            <label>New Admin Password:</label>
+            <input type="password" id="newAdminPassword" placeholder="Enter password" />
+
+            <button onclick="addNewAdmin()">Add Admin</button>
+        </div>
+    </div>
+
+    <script>
+        const admin = JSON.parse(localStorage.getItem("loggedInAdmin"));
+        const avatarImg = document.getElementById("adminAvatarImg");
+        const initialText = document.getElementById("adminInitialText");
+        const nameEl = document.getElementById("adminName");
+
+        function renderAdmin() {
+            if (admin) {
+                document.getElementById("adminUsername").value = admin.adminUsername || "";
+                document.getElementById("adminEmail").textContent = admin.email || "admin@gmail.com";
+                nameEl.textContent = admin.adminUsername || "Admin";
+
+                const adminImage = localStorage.getItem("adminProfileImg");
+                if (adminImage) {
+                    avatarImg.src = adminImage;
+                    avatarImg.style.display = "block";
+                    initialText.style.display = "none";
+                } else {
+                    initialText.textContent = (admin.adminUsername?.substring(0, 2) || "AD").toUpperCase();
+                    avatarImg.style.display = "none";
+                    initialText.style.display = "block";
+                }
+            }
+        }
+
+        function updateAdminProfile() {
+            const name = document.getElementById("adminUsername").value.trim();
+            const password = document.getElementById("adminPassword").value.trim();
+            const file = document.getElementById("adminImage").files[0];
+
+            if (!name || !password) {
+                alert("Please enter both name and password.");
+                return;
+            }
+
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    const image = e.target.result;
+                    saveAdmin(name, password, image);
+                };
+                reader.readAsDataURL(file);
+            } else {
+                const image = localStorage.getItem("adminProfileImg") || "";
+                saveAdmin(name, password, image);
+            }
+        }
+
+        function saveAdmin(name, password, image) {
+            const updatedAdmin = {
+                ...admin,
+                adminUsername: name,
+                adminPassword: password,
+                email: admin.email
+            };
+
+            localStorage.setItem("loggedInAdmin", JSON.stringify(updatedAdmin));
+            localStorage.setItem("adminProfileImg", image);
+
+            // Update in "admins" list as well
+            let admins = JSON.parse(localStorage.getItem("admins") || "[]");
+            const index = admins.findIndex(a => a.email === admin.email);
+            if (index !== -1) {
+                admins[index] = updatedAdmin;
+                localStorage.setItem("admins", JSON.stringify(admins));
+            }
+
+            renderAdmin();
+            alert("Profile updated successfully.");
+        }
+
+        function toggleAddAdmin() {
+            const profile = document.getElementById("profileSection");
+            const addSection = document.getElementById("addAdminSection");
+            const isAddShown = addSection.style.display === "block";
+
+            addSection.style.display = isAddShown ? "none" : "block";
+            profile.style.display = isAddShown ? "block" : "none";
+        }
+
+        function addNewAdmin() {
+            const username = document.getElementById("newAdminUsername").value.trim();
+            const email = document.getElementById("newAdminEmail").value.trim();
+            const password = document.getElementById("newAdminPassword").value.trim();
+
+            if (!username || !email || !password) {
+                alert("Please fill in all fields.");
+                return;
+            }
+
+            let admins = JSON.parse(localStorage.getItem("admins") || "[]");
+
+            if (admins.some(a => a.adminUsername === username || a.email === email)) {
+                alert("Admin with this username or email already exists.");
+                return;
+            }
+
+            const newAdmin = {
+                adminUsername: username,
+                email: email,
+                adminPassword: password
+            };
+
+            admins.push(newAdmin);
+            localStorage.setItem("admins", JSON.stringify(admins));
+
+            alert("New admin added successfully!");
+
+            // Clear input fields
+            document.getElementById("newAdminUsername").value = "";
+            document.getElementById("newAdminEmail").value = "";
+            document.getElementById("newAdminPassword").value = "";
+        }
+
+        renderAdmin();
+    </script>
+
+
+</body>
+</html>

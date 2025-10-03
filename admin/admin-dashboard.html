@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'
+        width='40' height='40' viewBox='0 0 48 48' fill='none'%3E%3Ccircle cx='24' cy='24' r='20' 
+        fill='%2322C55E'/%3E%3Ccircle cx='16' cy='20' r='4' fill='white'/%3E%3Ccircle cx='24' cy='32' r='4' 
+        fill='white'/%3E%3Ccircle cx='32' cy='20' r='4' fill='white'/%3E%3Cpath d='M16 20L24 32L32 20' 
+        stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+  <title>ShareSphere Admin Dashboard</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="icon" type="image/png" sizes="32x32" href="https://burmese-agriculture.vercel.app/logo.png">
+  <link rel="stylesheet" href="../css/admin_style.css">
+  <style>
+    .hidden { display: none; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 10px; border: 1px solid #ccc; }
+    td{ text-align: center;}
+    img { width: 60px; height: auto; }
+    button { padding: 8px 14px; border: none; background: #007bff; color: white; border-radius: 4px; cursor: pointer; }
+    button.edit { background: #28a745; }
+    button.delete { background: #dc3545; }
+    button.edit:hover { background: #0c8137; transform: scale(1.03); }
+    button.delete:hover { background: #7c0f1a; transform: scale(1.03); }
+  </style>
+</head>
+<body>    
+    <aside>
+        <h2>
+            <svg width="40" height="40" viewBox="0 0 48 48" fill="none">
+                <circle cx="24" cy="24" r="20" fill="#22C55E"/>
+                <circle cx="16" cy="20" r="4" fill="white"/>
+                <circle cx="24" cy="32" r="4" fill="white"/>
+                <circle cx="32" cy="20" r="4" fill="white"/>
+                <path d="M16 20L24 32L32 20" stroke="white" stroke-width="2"/>
+            </svg> 
+            ShareSphere
+        </h2>
+        <a href="#dashboard-container" class="Dashboard active" data-section="dashboard">
+            <i class="fas fa-chart-line"></i> Dashboard
+        </a>
+        <a href="#" data-section="books">
+            <i class="fas fa-book"></i> Books
+        </a>
+        <a href="#" data-section="business-ideas">
+            <i class="fas fa-lightbulb"></i> Business Ideas ?
+        </a>
+        <a href="#" data-section="flowers-planting">
+            <i class="fas fa-seedling"></i> Flowers Planting
+        </a>
+        <a href="#" data-section="contact">
+            <i class="fas fa-envelope"></i> Contact 
+        </a>
+        <a href="#" data-section="feedback">
+            <i class="fas fa-comments"></i> Feedback
+        </a>
+        <a href="#" data-section="users">
+            <i class="fas fa-users"></i> Users
+        </a>
+        <a href="#" data-section="admins">
+            <i class="fas fa-user-shield"></i> Admins
+        </a>
+        <a href="#" data-section="settings">
+            <i class="fas fa-cog"></i> Settings
+        </a>
+    </aside>
+
+    <div class="main" id="dashboard-container">
+        <header>
+            <div class="logo">Admin Dashboard</div>
+            <div class="profile-container">
+                <span id="adminName">Admin</span>
+                <img id="adminProfileImg" src="../images/profile.webp" alt="profile">
+            </div>
+        </header>
+
+        <main id="mainContent">
+            <section id="dashboard" class="section active">
+                <div class="dashboard">
+                    <div class="card">
+                        <i class="fas fa-book"></i>
+                        <h3>Total Books</h3>
+                        <div class="count" id="count-books">0</div>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-lightbulb"></i>
+                        <h3>Total Business Posts</h3>
+                        <div class="count" id="count-posts">0</div>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-seedling"></i>
+                        <h3>Total Planting Posts</h3>
+                        <div class="count" id="count-planting">0</div>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-pencil-alt"></i>
+                        <h3>Total User's Ideas</h3>
+                        <div class="count" id="count-ideas">0</div>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-users"></i>
+                        <h3>Total Users</h3>
+                        <div class="count" id="count-users">0</div>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-user-shield"></i>
+                        <h3>Total Admins</h3>
+                        <div class="count" id="count-admins">0</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- BOOKS -->
+            <section id="books" class="section">
+                <h1>Books Management</h1>
+                <div class="total-books">
+                    <h1 style="text-align: start; padding-bottom: 10px;">Total Books: <span id="totalBooksCount">0</span></h1>
+                </div>
+
+                <div class="table-container">
+                    <button onclick="openBookPopup()">➕ Add New Book</button>
+                    <h2>Book List</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Thumbnail</th>
+                                <th>Name</th>
+                                <th>Author</th>
+                                <th>Description</th>
+                                <th>PDF</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="bookTableBody"></tbody>
+                    </table>
+                </div>
+
+                <!-- Overlay -->
+                <div class="popup-overlay hidden" id="bookOverlay" onclick="closeBookPopup()"></div>
+
+                <!-- Popup Book Form Container -->
+                <div class="popupBook-container hidden" id="bookFormContainer">
+                <h2 id="bookFormTitle" onclick="openBookPopup()">Add New Book</h2>
+                
+                    <form id="bookForm">
+                        <input type="hidden" id="bookId">
+
+                        <label>Book Name:</label>
+                        <input type="text" id="bookName" required>
+
+                        <label>Author:</label>
+                        <input type="text" id="bookAuthor" required>
+
+                        <label>Short Description:</label>
+                        <textarea id="bookDescription" rows="3" required></textarea>
+
+                        <label for="bookImage"><i class="fas fa-upload"></i>Add Thumbnail Image</label>
+                        <input type="file" id="bookImage" accept="image/*" style="display: none;">
+
+                        <label for="bookPDF"><i class="fas fa-upload"></i>Add Book PDF File</label>
+                        <input type="file" id="bookPDF" accept="application/pdf" style="display: none;">
+
+                        <button type="submit">Save Book</button>
+                        <button type="button" onclick="closeBookPopup()" class="cancel-button">Cancel</button>
+                    </form>
+                </div>
+                <script>
+                    function openBookPopup() {
+                        document.getElementById('bookOverlay').classList.remove('hidden');
+                        document.getElementById('bookFormContainer').classList.remove('hidden');
+                        }
+
+                        function closeBookPopup() {
+                        document.getElementById('bookOverlay').classList.add('hidden');
+                        document.getElementById('bookFormContainer').classList.add('hidden');
+                        }
+                </script>
+            </section>
+
+            <section id="business-ideas" class="section">
+                <h1>Business Ideas Management</h1>
+
+                <div class="total-business">
+                    <h1 style="text-align: start; padding-bottom: 10px;">
+                        Total Business Posts: <span id="totalBusinessCount">0</span>
+                    </h1>
+                </div>
+
+                <div class="table-container">
+                    <button onclick="showBusinessForm()">➕ Add New Business Idea</button>
+                    <h2>Business Ideas List</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Thumbnail</th>
+                                <th>Name</th>
+                                <th>Cost</th>
+                                <th>Description</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="businessTableBody"></tbody>
+                    </table>
+                </div>
+
+                <!-- Overlay -->
+                <div class="popup-overlay hidden" id="Overlay" onclick="closeBusinessPopup()"></div>
+
+                <!-- Popup Form Container -->
+                <div class="popup-container hidden" id="businessFormContainer" style="height: fit-content;">
+                    <h2 id="businessFormTitle">Add New Business Idea</h2>
+                    <form id="businessForm">
+                        <input type="hidden" id="businessId">
+
+                        <label>Business Name:</label>
+                        <input type="text" id="businessName" required>
+
+                        <label>Cost:</label>
+                        <input type="number" id="businessCost" required>
+
+                        <label>Description:</label>
+                        <textarea id="businessDescription" rows="3" required></textarea>
+
+                        <label for="businessImage"><i class="fas fa-upload"></i> Add Thumbnail Image</label>
+                        <input type="file" id="businessImage" accept="image/*" style="display: none;">
+
+                        <button type="submit">Save Business Idea</button>
+                        <button type="button" onclick="closeBusinessPopup()" class="cancel-button">Cancel</button>
+                    </form>
+                </div>
+                <script>
+                    function showBusinessForm() {
+                        document.getElementById('overlay').classList.remove('hidden');
+                        document.getElementById('businessFormContainer').classList.remove('hidden');
+                        }
+
+                        function closeBusinessPopup() {
+                        document.getElementById('overlay').classList.add('hidden');
+                        document.getElementById('businessFormContainer').classList.add('hidden');
+                        }
+                </script>
+            </section>
+
+
+            <!-- PLANTING -->
+            <section id="flowers-planting" class="section">
+                <h1>Flowers Planting Management</h1>
+                <div class="total-plants">
+                    <h1 style="text-align: start; padding-bottom: 10px;">Total Planting Posts: <span id="totalPlantsCount">0</span></h1>
+                </div>
+
+                <div class="table-container">
+                    <button onclick="openPopup()">➕ Add New Plant Post</button>
+                    <h2>Planting Posts List</h2>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Thumbnail</th>
+                                <th>Name</th>
+                                <th>Description</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="plantTableBody"></tbody>
+                    </table>
+                </div>
+
+                <!-- Overlay -->
+                <div class="popup-overlay hidden" id="overlay" onclick="closePopup()"></div>
+
+                <!-- Popup Form Container -->
+                <div class="popup-container hidden" id="plantFormContainer">
+                <h2 id="plantFormTitle" onclick="openPopup()">Add New Planting Post</h2>
+                    <form id="plantForm">
+                        <input type="hidden" id="plantId">
+
+                        <label>Plant Name:</label>
+                        <input type="text" id="plantName" required>
+
+                        <label>Description:</label>
+                        <textarea id="plantDescription" rows="3" required></textarea>
+
+                        <label for="plantImage"><i class="fas fa-upload"></i> Add Thumbnail Image</label>
+                        <input type="file" id="plantImage" accept="image/*" style="display: none;">
+
+                        <button type="submit">Save Plant Post</button>
+                        <button type="button" onclick="closePopup()" class="cancel-button">Cancel</button>
+                    </form>
+                </div>
+                <script>
+                    function openPopup() {
+                        document.getElementById('overlay').classList.remove('hidden');
+                        document.getElementById('plantFormContainer').classList.remove('hidden');
+                    }
+
+                    function closePopup() {
+                        document.getElementById('overlay').classList.add('hidden');
+                        document.getElementById('plantFormContainer').classList.add('hidden');
+                    }
+                </script>
+            </section>
+
+            <section id="user-ideas" class="section">
+                <h2>Users Share Ideas</h2>
+                <p>Manage your contact information here.</p>
+            </section>
+
+            <section id="contact" class="section">
+                <h2>Contact Messages</h2>
+                <table id="messageTable">
+                    <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Subject</th>
+                        <th>Message</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <!-- Messages will be injected here -->
+                    </tbody>
+                </table>
+            </section>
+
+            <section id="feedback" class="section">
+                <h1 style="margin-bottom: 10px;">User Feedbacks</h1>
+                <div id="feedbackTableContainer"></div>
+            </section>
+
+            <section id="users" class="section">
+                <h2>User Management</h2>
+                <h1 style="text-align: start; padding-bottom: 10px;">Total Users: <span id="totalusers">0</span></h1>
+
+                <table>
+                    <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Profile</th>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+                    <tbody id="userTableBody">
+                    
+                    </tbody>
+                </table>
+            </section>
+
+            <section id="admins" class="section">
+                <h2>admin List</h2>
+                <h1 style="text-align: start; padding-bottom: 10px;">Total Admins: <span id="total-admins">0</span></h1>
+
+                <table>
+                    <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Username</th>
+                        <th>Email</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                    </thead>
+                    <tbody id="adminTableBody">
+                    <!-- JS inserts rows here -->
+                    </tbody>
+                </table>
+            </section>
+
+            <section id="settings" class="section">
+                <h2>Account Settings</h2>
+                <div style="display: flex;">
+                    <div class="setting-sidebar">
+                        <div class="avatar" id="adminInitial">
+                            <img id="adminAvatarImg" src="../images/profile.jpg" alt="Admin" style="display: none;" />
+                            <span id="adminInitialText">AD</span>
+                        </div>
+                        <div class="name" id="adminUsername"></div>
+                        <div class="email" id="adminEmail"></div>
+                        <a href="#" onclick="toggleAddAdmin()"><i class="fas fa-user-plus"></i> Add New Admin</a>        
+                        <a href="dashboard.html"><i class="fas fa-home"></i> Home</a>
+                        <a href="/login.html"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+
+                    <div class="main-content">
+                        <div id="profileSection">
+                            <h2>Profile</h2>
+                            <label>Select Image:</label>
+                            <input type="file" id="adminImage" />
+                            <label>Change Name:</label>
+                            <input type="text" id="adminUsername" placeholder="Enter Admin Name" />
+                            <label>Change Password:</label>
+                            <input type="password" id="adminPassword" placeholder="Enter Password" />
+                            <button onclick="updateAdminProfile()">Update</button>
+                        </div>
+
+                        <div id="addAdminSection">
+                            <h2 style="margin-top: 40px;">Add New Admin</h2>
+                            
+                            <label>New Admin Username:</label>
+                            <input type="text" id="newAdminUsername" placeholder="Enter username" />
+
+                            <label>New Admin Email:</label>
+                            <input type="email" id="newAdminEmail" placeholder="Enter email" />
+
+                            <label>New Admin Password:</label>
+                            <input type="password" id="newAdminPassword" placeholder="Enter password" />
+
+                            <button onclick="addNewAdmin()">Add Admin</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="../js/admin-dashboard.js"></script>
+</body>
+</html>

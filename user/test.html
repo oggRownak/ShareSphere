@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WisdomFlow | Knowledge Sharing</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Modern Color Palette */
+        :root {
+            --primary: #22C55E;
+            --primary-light: #16A34A;
+            --accent: #EC4899;
+            --light: #F9FAFB;
+            --dark: #111827;
+            --gray: #6B7280;
+            --card-bg: #FFFFFF;
+            --testimonial-bg: #F5F3FF;
+        }
+
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        section {
+            padding: 6rem 0;
+        }
+
+        /* Hero Section - Split Layout */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 700px;
+            display: flex;
+            align-items: center;
+            background-color: var(--light);
+            overflow: hidden;
+        }
+
+        .hero-container {
+            display: flex;
+            align-items: center;
+            height: 100%;
+            width: 100%;
+        }
+
+        .hero-content {
+            flex: 1;
+            padding-right: 4rem;
+            z-index: 2;
+        }
+
+        .hero-image-container {
+            flex: 1;
+            height: 100%;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-image {
+            width: 100%;
+            max-width: 600px;
+            height: auto;
+            border-radius: 16px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+            transform: perspective(1000px) rotateY(-10deg);
+            transition: transform 0.5s ease;
+        }
+
+        .hero-image:hover {
+            transform: perspective(1000px) rotateY(-5deg);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 2rem;
+            line-height: 1.2;
+            color: var(--dark);
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--gray);
+            margin-bottom: 2.5rem;
+            max-width: 500px;
+        }
+
+        .hero-cta {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3);
+        }
+
+        .hero-cta:hover {
+            background-color: var(--primary-light);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(124, 58, 237, 0.4);
+        }
+
+        /* Knowledge Showcase - New Design */
+        .knowledge-showcase {
+            background-color: var(--light);
+            position: relative;
+        }
+
+        .showcase-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .showcase-header h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .showcase-header p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+
+        .showcase-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+        }
+
+        /* Knowledge Card Design */
+        .knowledge-card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            flex-direction: column;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .knowledge-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-image-container {
+            height: 220px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+
+        .knowledge-card:hover .card-image {
+            transform: scale(1.1);
+        }
+
+        .card-tag {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background-color: var(--primary);
+            color: white;
+            padding: 0.5rem 1.25rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            z-index: 2;
+            box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3);
+        }
+
+        .card-content {
+            padding: 2rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+
+        .card-content p {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+            flex: 1;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .card-cta {
+            color: var(--primary);
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.75rem;
+            transition: all 0.3s ease;
+        }
+
+        .card-cta i {
+            transition: transform 0.3s ease;
+        }
+
+        .knowledge-card:hover .card-cta i {
+            transform: translateX(5px);
+        }
+
+        /* New Testimonial Section */
+       /* Horizontal Scrolling Testimonial Section */
+.testimonials {
+    background-color: var(--testimonial-bg);
+    text-align: center;
+    padding: 4rem 0;
+}
+
+.testimonials-header {
+    margin-bottom: 4rem;
+}
+
+.testimonials-header h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    color: var(--dark);
+}
+
+.testimonials-header p {
+    color: var(--gray);
+    max-width: 600px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+}
+
+/* Modified grid container for horizontal scrolling */
+.testimonial-grid {
+    display: flex;
+    overflow-x: auto;
+    gap: 2rem;
+    padding: 1rem 2rem;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+}
+
+/* Hide scrollbar for cleaner look (optional) */
+.testimonial-grid::-webkit-scrollbar {
+    display: none;
+}
+
+.testimonial-grid {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+}
+
+.testimonial-card {
+    background-color: var(--card-bg);
+    border-radius: 16px;
+    padding: 2.5rem;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease;
+    width: 300px;
+    scroll-snap-align: start;
+    flex: 0 0 auto; /* Prevent cards from stretching */
+}
+
+.testimonial-card:hover {
+    transform: translateY(-5px);
+}
+
+.testimonial-text {
+    font-size: 1.1rem;
+    color: var(--dark);
+    margin-bottom: 2rem;
+    font-style: italic;
+    line-height: 1.7;
+}
+
+.testimonial-author {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.author-avatar {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 1rem;
+    border: 3px solid var(--primary);
+}
+
+.author-name {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+
+.author-title {
+    color: var(--gray);
+    font-size: 0.9rem;
+}
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .hero-image {
+                max-width: 500px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            section {
+                padding: 4rem 0;
+            }
+            
+            .hero-container {
+                flex-direction: column;
+                text-align: center;
+                justify-content: center;
+            }
+            
+            .hero-content {
+                padding-right: 0;
+                margin-bottom: 3rem;
+                text-align: center;
+            }
+            
+            .hero p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-image {
+                max-width: 400px;
+            }
+            
+            .showcase-header h2,
+            .testimonials-header h2 {
+                font-size: 2.2rem;
+            }
+            
+            .showcase-grid,
+            .testimonial-grid {
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                min-height: 600px;
+                height: auto;
+                padding: 5rem 0;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .hero-image {
+                max-width: 300px;
+            }
+            
+            .showcase-grid,
+            .testimonial-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .knowledge-card {
+                max-width: 350px;
+                margin: 0 auto;
+            }
+        }
+    </style>
+</head>
+<body id="body">
+    <!-- Hero Section - Split Layout -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <h1>Unlock Collective Wisdom</h1>
+                    <p>Join a community where knowledge flows freely between curious minds and passionate experts</p>
+                    <a href="#" class="hero-cta">Get Started</a>
+                </div>
+                <div class="hero-image-container">
+                    <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80" 
+                         alt="People sharing knowledge" 
+                         class="hero-image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Knowledge Showcase -->
+    <section class="knowledge-showcase">
+        <div class="container">
+            <div class="showcase-header">
+                <h2>Featured Insights</h2>
+                <p>Discover valuable knowledge shared by our community members</p>
+            </div>
+            <div class="showcase-grid">
+                <!-- Book Insight -->
+                <div class="knowledge-card">
+                    <div class="card-image-container">
+                        <img src="https://images.unsplash.com/photo-1544947950-fa07a98d237f?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Book summary" class="card-image">
+                        <span class="card-tag">Books</span>
+                    </div>
+                    <div class="card-content">
+                        <h3>The Power of Atomic Habits</h3>
+                        <p>Explore how tiny changes can create remarkable results in this comprehensive summary of James Clear's best-selling book on habit formation and personal growth.</p>
+                        <a href="#" class="card-cta">Explore Insights <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Business Insight -->
+                <div class="knowledge-card">
+                    <div class="card-image-container">
+                        <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Business idea" class="card-image">
+                        <span class="card-tag">Business</span>
+                    </div>
+                    <div class="card-content">
+                        <h3>Sustainable Business Models</h3>
+                        <p>Discover innovative approaches to building eco-conscious companies that prioritize both profit and planetary health in today's competitive market.</p>
+                        <a href="#" class="card-cta">Explore Insights <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Gardening Insight -->
+                <div class="knowledge-card">
+                    <div class="card-image-container">
+                        <img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Gardening tips" class="card-image">
+                        <span class="card-tag">Gardening</span>
+                    </div>
+                    <div class="card-content">
+                        <h3>Urban Gardening Mastery</h3>
+                        <p>Learn professional techniques for transforming small urban spaces into productive gardens, from balcony setups to vertical growing systems.</p>
+                        <a href="#" class="card-cta">Explore Insights <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- New Testimonial Section -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="testimonials-header">
+                <h2>What Our Community Says</h2>
+                <p>Hear from members who have transformed their knowledge sharing experience</p>
+            </div>
+            <div class="testimonial-grid">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card">
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Sarah Johnson" class="author-avatar">
+                        <h4 class="author-name">Sarah Johnson</h4>
+                        <p class="author-title">Book Enthusiast</p>
+                    </div><br>
+                    <p class="testimonial-text">"This platform has completely changed how I share and receive knowledge. The quality of insights is unparalleled."</p>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card">
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Michael Chen" class="author-avatar">
+                        <h4 class="author-name">Michael Chen</h4>
+                        <p class="author-title">Entrepreneur</p>
+                    </div><br>
+                    <p class="testimonial-text">"I've found more valuable business insights here in one month than in years of traditional networking."</p>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card">
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Emma Rodriguez" class="author-avatar">
+                        <h4 class="author-name">Emma Rodriguez</h4>
+                        <p class="author-title">Urban Gardener</p>
+                    </div><br>
+                    <p class="testimonial-text">"The gardening community here is incredibly supportive and knowledgeable. My urban garden has flourished thanks to their tips."</p>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Michael Chen" class="author-avatar">
+                        <h4 class="author-name">Michael Chen</h4>
+                        <p class="author-title">Entrepreneur</p>
+                    </div><br>
+                    <p class="testimonial-text">"I've found more valuable business insights here in one month than in years of traditional networking."</p>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card">
+                    <div class="testimonial-author">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Emma Rodriguez" class="author-avatar">
+                        <h4 class="author-name">Emma Rodriguez</h4>
+                        <p class="author-title">Urban Gardener</p>
+                    </div><br>
+                    <p class="testimonial-text">"The gardening community here is incredibly supportive and knowledgeable. My urban garden has flourished thanks to their tips."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

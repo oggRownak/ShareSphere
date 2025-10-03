@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin - Manage Ideas</title>
+  <style>
+    :root {
+      --primary: #4e73df;
+      --secondary: #f8f9fc;
+      --text: #1f2937;
+      --card-bg: #fff;
+      --shadow: rgba(0, 0, 0, 0.1);
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0; 
+      padding: 0;
+      background: var(--secondary);
+      color: var(--text);
+    }
+
+    header {
+      background: var(--primary);
+      color: white;
+      padding: 1rem;
+      text-align: center;
+      font-size: 1.4rem;
+      font-weight: bold;
+    }
+
+    .container {
+      width: 90%;
+      margin: 2rem auto;
+      background: var(--card-bg);
+      padding: 1.5rem;
+      border-radius: 16px;
+      box-shadow: 0 4px 12px var(--shadow);
+    }
+
+    h2 {
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th, td {
+      padding: 0.8rem;
+      border-bottom: 1px solid #eee;
+      text-align: left;
+      font-size: 0.95rem;
+    }
+
+    th {
+      background: var(--primary);
+      color: white;
+      font-weight: normal;
+    }
+
+    button {
+      padding: 0.5rem 0.9rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: 0.3s;
+    }
+
+    .approve-btn {
+      background: #22c55e;
+      color: white;
+    }
+    .approve-btn:hover {
+      background: #16a34a;
+    }
+
+    .delete-btn {
+      background: #ef4444;
+      color: white;
+    }
+    .delete-btn:hover {
+      background: #dc2626;
+    }
+
+    td img {
+      border-radius: 50%;
+      object-fit: cover;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    Admin Panel - Manage Ideas
+  </header>
+
+  <div class="container">
+    <h2>Pending Ideas</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Profile</th>
+          <th>Username</th>
+          <th>Title</th>
+          <th>Description</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="pendingTable"></tbody>
+    </table>
+  </div>
+
+  <script>
+    function loadPending() {
+      // Load all ideas
+      let ideas = JSON.parse(localStorage.getItem("ideas")) || [];
+      let pendingIdeas = ideas.filter(idea => idea.status === "pending");
+
+      let table = document.getElementById("pendingTable");
+      table.innerHTML = "";
+
+      pendingIdeas.forEach((idea, index) => {
+        let row = document.createElement("tr");
+        row.innerHTML = `
+          <td><img src="${idea.img}" width="40" height="40"></td>
+          <td>${idea.user}</td>
+          <td>${idea.title}</td>
+          <td>${idea.description}</td>
+          <td>
+            <button class="approve-btn" onclick="approveIdea(${idea.id})">Approve</button>
+            <button class="delete-btn" onclick="deleteIdea(${idea.id})">Delete</button>
+          </td>
+        `;
+        table.appendChild(row);
+      });
+    }
+
+    function approveIdea(id) {
+      let ideas = JSON.parse(localStorage.getItem("ideas")) || [];
+      ideas = ideas.map(idea => {
+        if (idea.id === id) {
+          idea.status = "approved";
+        }
+        return idea;
+      });
+      localStorage.setItem("ideas", JSON.stringify(ideas));
+      loadPending();
+      alert("Idea approved!");
+    }
+
+    function deleteIdea(id) {
+      let ideas = JSON.parse(localStorage.getItem("ideas")) || [];
+      ideas = ideas.filter(idea => idea.id !== id);
+      localStorage.setItem("ideas", JSON.stringify(ideas));
+      loadPending();
+    }
+
+    loadPending();
+  </script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin - Manage Flower Planting Posts</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<style>
+    body { font-family: Arial, sans-serif; background: #f5f5f5; padding: 20px; }
+    h1 { text-align: center; }
+    .form-container, .table-container {
+        background: white; padding: 20px; border-radius: 8px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1); margin-bottom: 20px;
+    }
+    input, textarea { width: 100%; padding: 8px; margin-top: 6px; margin-bottom: 12px; border: 1px solid #ccc; border-radius: 4px; }
+    button { padding: 8px 14px; border: none; background: #007bff; color: white; border-radius: 4px; cursor: pointer; }
+    button.edit { background: #28a745; }
+    button.delete { background: #dc3545; }
+    button.edit:hover { background: #0c8137; transform: scale(1.03); }
+    button.delete:hover { background: #7c0f1a; transform: scale(1.03); }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { padding: 10px; border: 1px solid #ccc; }
+    td { text-align: center; vertical-align: middle; }
+    img { width: 60px; height: auto; }
+    .hidden { display: none; }
+</style>
+</head>
+<body>
+
+<h1>Flowers Planting Management</h1>
+<div class="total-plants">
+    <h2>Total Planting Posts: <span id="totalPlantsCount">0</span></h2>
+</div>
+
+<div class="table-container">
+    <button onclick="showForm()">➕ Add New Plant Post</button>
+    <h2>Planting Posts List</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>No</th>
+                <th>Thumbnail</th>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody id="plantTableBody"></tbody>
+    </table>
+</div>
+
+<div class="form-container hidden" id="formContainer">
+    <h2 id="formTitle">Add New Planting Post</h2>
+    <form id="plantForm">
+        <input type="hidden" id="plantId">
+        
+        <label>Plant Name:</label>
+        <input type="text" id="plantName" required>
+
+        <label>Description:</label>
+        <textarea id="plantDescription" rows="3" required></textarea>
+
+        <label>Thumbnail Image:</label>
+        <input type="file" id="plantImage" accept="image/*">
+
+        <button type="submit">Save Plant Post</button>
+    </form>
+</div>
+
+<script>
+let plants = JSON.parse(localStorage.getItem("plants")) || [];
+let editIndex = null;
+
+// Generate unique IDs
+function generateId() {
+    return Date.now().toString(36) + Math.random().toString(36).substr(2, 9);
+}
+
+// Ensure every plant has an ID
+plants = plants.map(p => (!p.id ? {...p, id: generateId()} : p));
+localStorage.setItem("plants", JSON.stringify(plants));
+
+const plantForm = document.getElementById("plantForm");
+const plantTableBody = document.getElementById("plantTableBody");
+const formTitle = document.getElementById("formTitle");
+const formContainer = document.getElementById("formContainer");
+const totalPlantsCount = document.getElementById("totalPlantsCount");
+
+totalPlantsCount.textContent = plants.length;
+
+function showForm(edit = false) {
+    formContainer.classList.remove("hidden");
+    if (!edit) {
+        plantForm.reset();
+        editIndex = null;
+        formTitle.textContent = "Add New Planting Post";
+    }
+}
+
+function hideForm() {
+    formContainer.classList.add("hidden");
+}
+
+function renderPlants() {
+    plantTableBody.innerHTML = "";
+    plants.forEach((plant, index) => {
+        let row = `<tr>
+            <td>${index + 1}</td>
+            <td><img src="${plant.image}" alt="Plant" style="width:50px;height:auto;"></td>
+            <td>${plant.name}</td>
+            <td>${plant.description ? plant.description.substring(0, 50) + '...' : ''}</td>
+            <td>
+                <button class="edit" onclick="editPlant(${index})"><i class="fas fa-edit"></i></button>
+                <button class="delete" onclick="deletePlant(${index})"><i class="fas fa-trash"></i></button>
+            </td>
+        </tr>`;
+        plantTableBody.innerHTML += row;
+    });
+}
+
+function readFile(file) {
+    return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = e => resolve(e.target.result);
+        reader.readAsDataURL(file);
+    });
+}
+
+plantForm.addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("plantName").value;
+    const description = document.getElementById("plantDescription").value;
+    const imageFile = document.getElementById("plantImage").files[0];
+
+    let imageData = editIndex !== null ? plants[editIndex].image : "";
+
+    if (imageFile) imageData = await readFile(imageFile);
+
+    if (editIndex === null) {
+        plants.push({
+            id: generateId(),
+            name,
+            description,
+            image: imageData
+        });
+    } else {
+        plants[editIndex] = {
+            ...plants[editIndex],
+            name,
+            description,
+            image: imageData
+        };
+    }
+
+    savePlants();
+    hideForm();
+});
+
+function savePlants() {
+    localStorage.setItem("plants", JSON.stringify(plants));
+    totalPlantsCount.textContent = plants.length;
+    renderPlants();
+}
+
+function editPlant(index) {
+    const plant = plants[index];
+    document.getElementById("plantName").value = plant.name;
+    document.getElementById("plantDescription").value = plant.description || "";
+    editIndex = index;
+    formTitle.textContent = "Edit Planting Post";
+    showForm(true);
+}
+
+function deletePlant(index) {
+    if (confirm("Are you sure you want to delete this plant post?")) {
+        plants.splice(index, 1);
+        savePlants();
+    }
+}
+
+// Initial render
+renderPlants();
+</script>
+
+</body>
+</html>

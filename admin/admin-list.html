@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <title>Admin List</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      transition: all 0.3s ease-in-out;
+    }
+
+    body {
+      background: linear-gradient(to right, #eef2f3, #ffffff);
+      min-height: 100vh;
+    }
+    .back-button{
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        background-color: #4CAF50;
+        color: white;
+        padding: 10px 15px;
+        border-radius: 5px;
+        text-decoration: none;
+        font-size: 16px;
+        transition: background-color 0.3s, transform 0.2s;
+    }
+    .back-button:hover{
+        transform: scale(1.05);
+        background-color: #45a049;
+    }
+    h1 {
+      text-align: center;
+      margin: 40px 0 20px;
+      font-size: 28px;
+      color: #333;
+    }
+
+    table {
+      width: 90%;
+      margin: 0 auto;
+      border-collapse: collapse;
+      background: white;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    th, td {
+      padding: 16px 20px;
+      text-align: left;
+      border-bottom: 1px solid #f0f0f0;
+    }
+     td{
+        border: 1px solid rgba(47, 47, 47, 0.426);
+    }
+    th {
+      background-color: #4b6cb7;
+      color: white;
+      font-size: 16px;
+    }
+
+    tr:hover {
+      background-color: #f1f6ff;
+    }
+
+    .action-btn {
+      padding: 6px 12px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-right: 8px;
+      font-size: 14px;
+      color: white;
+    }
+
+    .suspend-btn {
+      background: #f0ad4e;
+    }
+
+    .delete-btn {
+      background-color: #e74c3c;
+    }
+
+    .suspended-status {
+      color: red;
+      font-weight: bold;
+    }
+
+    .active-status {
+      color: green;
+      font-weight: bold;
+    }
+
+    .action-btn:hover {
+      opacity: 0.9;
+      transform: scale(1.05);
+    }
+
+    .action-cell {
+      display: flex;
+      gap: 8px;
+    }
+
+    @media screen and (max-width: 768px) {
+      table, thead, tbody, th, td, tr {
+        display: block;
+      }
+
+      thead {
+        display: none;
+      }
+
+      tr {
+        margin-bottom: 20px;
+        background: #fff;
+        border-radius: 8px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      }
+
+      td {
+        padding: 12px;
+        position: relative;
+        padding-left: 50%;
+      }
+
+      td::before {
+        position: absolute;
+        left: 15px;
+        top: 12px;
+        font-weight: bold;
+        content: attr(data-label);
+        white-space: nowrap;
+      }
+
+      .action-cell {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+    <a href="../admin/Admin-dashboard.html" class="back-button"><i class="fas fa-arrow-left"></i> Back</a>
+    <h1>Admin List</h1>
+
+    <table>
+        <thead>
+        <tr>
+            <th>No</th>
+            <th>Username</th>
+            <th>Email</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+        <tbody id="adminTableBody">
+        <!-- JS inserts rows here -->
+        </tbody>
+    </table>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+        renderAdmins();
+        });
+
+        function renderAdmins() {
+        const admins = JSON.parse(localStorage.getItem("admins")) || [];
+        const tbody = document.getElementById("adminTableBody");
+        tbody.innerHTML = "";
+
+        if (admins.length === 0) {
+            const row = document.createElement("tr");
+            const td = document.createElement("td");
+            td.colSpan = 5;
+            td.textContent = "No admin data found.";
+            td.style.textAlign = "center";
+            row.appendChild(td);
+            tbody.appendChild(row);
+            return;
+        }
+
+        admins.forEach((admin, index) => {
+            const row = document.createElement("tr");
+
+            // Initialize status if it doesn't exist
+            if (!admin.status) {
+            admin.status = "Active";
+            localStorage.setItem("admins", JSON.stringify(admins));
+            }
+
+            row.innerHTML = `
+            <td data-label="No">${index + 1}</td>
+            <td data-label="Username">${admin.adminUsername || 'N/A'}</td>
+            <td data-label="Email">${admin.email || 'N/A'}</td>
+            <td data-label="Status" class="${admin.status === 'Suspended' ? 'suspended-status' : 'active-status'}">
+                ${admin.status}
+            </td>
+            <td data-label="Action" class="action-cell">
+                <button class="action-btn suspend-btn" onclick="toggleStatus(${index})">
+                ${admin.status === 'Suspended' ? 'Activate' : 'Suspend'}
+                </button>
+                <button class="action-btn delete-btn" onclick="deleteAdmin(${index})">Delete</button>
+            </td>
+            `;
+
+            tbody.appendChild(row);
+        });
+        }
+
+        function toggleStatus(index) {
+        const admins = JSON.parse(localStorage.getItem("admins")) || [];
+        admins[index].status = admins[index].status === "Active" ? "Suspended" : "Active";
+        localStorage.setItem("admins", JSON.stringify(admins));
+        renderAdmins();
+        }
+
+        function deleteAdmin(index) {
+        if (confirm("Are you sure you want to delete this admin?")) {
+            const admins = JSON.parse(localStorage.getItem("admins")) || [];
+            // Prevent deleting the last admin
+            if (admins.length <= 1) {
+            alert("You cannot delete the last admin account.");
+            return;
+            }
+            admins.splice(index, 1);
+            localStorage.setItem("admins", JSON.stringify(admins));
+            renderAdmins();
+        }
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'
+        width='40' height='40' viewBox='0 0 48 48' fill='none'%3E%3Ccircle cx='24' cy='24' r='20' 
+        fill='%2322C55E'/%3E%3Ccircle cx='16' cy='20' r='4' fill='white'/%3E%3Ccircle cx='24' cy='32' r='4' 
+        fill='white'/%3E%3Ccircle cx='32' cy='20' r='4' fill='white'/%3E%3Cpath d='M16 20L24 32L32 20' 
+        stroke='white' stroke-width='2'/%3E%3C/svg%3E">
+  <title>Login & Signup</title>
+  <style>
+    :root {
+      --primary-color: #08b12a;
+      --secondary-color: #077a31;
+      --text-color: black;
+      --bg-color: #F8FAF9;
+      --card-bg: #FFFFFF;
+      --input-bg: #72707023;
+      --card: rgba(255, 255, 255, 0.027);
+      --bg-image: url('https://wallpapercrafter.com/desktop1/571023-DSC-photo-vast-green-grass-grass-field-landscape.jpg'); 
+      /* --bg-image:url(../images/bg-image.jpg); */
+      --sidebar-width: 250px;
+    }
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg-image);
+      /* backdrop-filter: blur(5px); */
+      background-size: cover;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0;
+    }
+
+    .container {
+      width: 370px;
+      background: var(--card);
+      backdrop-filter: blur(5px);
+      padding: 30px 25px;
+      border-radius: 15px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      transition: all 0.3s ease;
+      animation: fadeIn 0.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from { transform: translateY(50px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    h2 {
+      text-align: center;
+      color: var(--text-color);
+      margin-bottom: 20px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      color: var(--text-color);
+      border: 1px solid #ccc;
+      background-color: var(--input-bg);
+      font-size: 15px;
+      transition: 0.3s;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="password"] {
+      color: black;
+    }
+    input:focus {
+      border-color: var(--primary-color);
+      outline: none;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background: var(--primary-color);
+      border: none;
+      color: white;
+      font-weight: bold;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: var(--secondary-color);
+    }
+
+    .toggle {
+      text-align: center;
+      margin-top: 15px;
+      font-size: 14px;
+    }
+
+    .toggle a {
+      color: var(--primary-color);
+      text-decoration: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .error {
+      color: red;
+      text-align: center;
+      margin-top: 10px;
+      display: none;
+      font-size: 14px;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .admin-toggle {
+      text-align: center; 
+      margin-top: 10px;
+      font-size: 13px;
+    }
+
+    .admin-toggle a {
+      color: var(--primary-color);
+      font-size: 13px;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Login Form -->
+    <form id="loginForm">
+      <svg width="40" height="40" viewBox="0 0 48 48" fill="none" style="width: 50px; height: 50px; display: block; margin: 0 auto 20px;">
+        <circle cx="24" cy="24" r="20" fill="#22C55E"/>
+        <circle cx="16" cy="20" r="4" fill="white"/>
+        <circle cx="24" cy="32" r="4" fill="white"/>
+        <circle cx="32" cy="20" r="4" fill="white"/>
+        <path d="M16 20L24 32L32 20" stroke="white" stroke-width="2"/>
+      </svg>      
+      
+      <h2>User Login</h2>
+      <input type="text" id="loginUsername" placeholder="Username or Email" required />
+      <input type="password" id="loginPassword" placeholder="Password" required />
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-family: 'Segoe UI', sans-serif; font-size: 15px; color: #333;">
+        <input type="checkbox" onclick="myFunction()" id="showPass" style="accent-color: black; width: 16px; height: 16px; cursor: pointer;">
+        <label for="showPass" style="cursor: pointer; color: black;">Show Password</label>
+      </div>
+      <button type="submit">Login</button>
+      <p class="error" id="loginError">Invalid username or password</p>
+      <div class="toggle">
+        Don't have an account? <a onclick="showSignup()">Sign up</a>
+      </div>
+      <div class="admin-toggle">
+        Admin? <a onclick="showAdminLogin()">Login as Admin</a>
+      </div>
+    </form>
+
+    <!-- Signup Form -->
+    <form id="signupForm" class="hidden">
+      <svg width="40" height="40" viewBox="0 0 48 48" fill="none" style="width: 50px; height: 50px; display: block; margin: 0 auto 20px;">
+        <circle cx="24" cy="24" r="20" fill="#22C55E"/>
+        <circle cx="16" cy="20" r="4" fill="white"/>
+        <circle cx="24" cy="32" r="4" fill="white"/>
+        <circle cx="32" cy="20" r="4" fill="white"/>
+        <path d="M16 20L24 32L32 20" stroke="white" stroke-width="2"/>
+      </svg>      
+      <h2>User Sign Up</h2>
+      <input type="text" id="signupUsername" placeholder="Username" required />
+      <input type="email" id="signupEmail" placeholder="Email" required />
+      <input type="number" id="signupPhone" placeholder="Phone Number" required />
+      <input type="password" id="signupPassword" placeholder="Password" required />
+      <input type="password" id="signupConfirmPassword" placeholder="Confirm Password" required />
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-family: 'Segoe UI', sans-serif; font-size: 15px; color: #333;">
+        <input type="checkbox" onclick="myFunction()" id="showPass" style="accent-color: #007BFF; width: 16px; height: 16px; cursor: pointer;">
+        <label for="showPass" style="cursor: pointer;">Show Password</label>
+      </div>
+      <p class="error" id="passwordError">Passwords do not match</p>
+      <button type="submit">Sign Up</button>
+      <p class="error" id="signupError">Email already exists</p>
+      <div class="toggle">
+        Already have an account? <a onclick="showLogin()">Login</a>
+      </div>
+    </form>
+
+    <!-- Admin Login Form -->
+    <form id="adminLoginForm" class="hidden">
+      <svg width="40" height="40" viewBox="0 0 48 48" fill="none" style="width: 50px; height: 50px; display: block; margin: 0 auto 20px;">
+        <circle cx="24" cy="24" r="20" fill="#22C55E"/>
+        <circle cx="16" cy="20" r="4" fill="white"/>
+        <circle cx="24" cy="32" r="4" fill="white"/>
+        <circle cx="32" cy="20" r="4" fill="white"/>
+        <path d="M16 20L24 32L32 20" stroke="white" stroke-width="2"/>
+    </svg>
+      <h2>Admin Login</h2>
+      <input type="text" id="adminUsername" placeholder="Admin Username" required />
+      <input type="password" id="adminPassword" placeholder="Admin Password" required />
+      <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px; font-family: 'Segoe UI', sans-serif; font-size: 15px; color: #333;">
+        <input type="checkbox" onclick="myFunction()" id="showPass" style="accent-color: #007BFF; width: 16px; height: 16px; cursor: pointer;">
+        <label for="showPass" style="cursor: pointer;">Show Password</label>
+      </div>
+      <button type="submit">Login</button>
+      <p class="error" id="adminError">Invalid admin credentials</p>
+      <div class="toggle">
+        Not Admin? <a onclick="showLogin()">User Login</a>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    // Show/hide password function
+      function myFunction() {
+        const ids = ["loginPassword", "signupPassword", "signupConfirmPassword", "adminPassword"]; 
+        ids.forEach(id => {
+          const field = document.getElementById(id);
+          if (field) {
+            field.type = (field.type === "password") ? "text" : "password";
+          }
+        });
+      }
+
+    // Show/hide forms
+    const loginForm = document.getElementById("loginForm");
+    const signupForm = document.getElementById("signupForm");
+    const adminForm = document.getElementById("adminLoginForm");
+
+    function showSignup() {
+      loginForm.classList.add("hidden");
+      adminForm.classList.add("hidden");
+      signupForm.classList.remove("hidden");
+      clearErrors();
+    }
+
+    function showLogin() {
+      signupForm.classList.add("hidden");
+      adminForm.classList.add("hidden");
+      loginForm.classList.remove("hidden");
+      clearErrors();
+    }
+
+    function showAdminLogin() {
+      loginForm.classList.add("hidden");
+      signupForm.classList.add("hidden");
+      adminForm.classList.remove("hidden");
+      clearErrors();
+    }
+
+    function clearErrors() {
+      document.querySelectorAll(".error").forEach(el => el.style.display = "none");
+    }
+
+    // Login for user
+    loginForm.addEventListener("submit", function(e) {
+      e.preventDefault();
+      const username = document.getElementById("loginUsername").value.trim();
+      const password = document.getElementById("loginPassword").value.trim();
+      const users = JSON.parse(localStorage.getItem("users") || "[]");
+      const user = users.find(u => (u.username === username || u.email === username) && u.password === password);
+
+      if (user) {
+        localStorage.setItem("loggedInUser", JSON.stringify(user));
+        alert("Login successful!");
+        window.location.href = "../user/index.html";
+      } else {
+        document.getElementById("loginError").style.display = "block";
+      }
+    });
+
+    // Signup logic
+    signupForm.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const username = document.getElementById("signupUsername").value.trim();
+      const email = document.getElementById("signupEmail").value.trim();
+      const phone = document.getElementById("signupPhone").value.trim();
+      const password = document.getElementById("signupPassword").value.trim();
+      const confirmPassword = document.getElementById("signupConfirmPassword").value.trim();
+
+      const users = JSON.parse(localStorage.getItem("users") || "[]");
+
+      if (password !== confirmPassword) {
+        document.getElementById("passwordError").style.display = "block";
+        return;
+      } else {
+        document.getElementById("passwordError").style.display = "none";
+      }
+
+      if (users.some(u => u.email === email)) {
+        document.getElementById("signupError").textContent = "Email already exists.";
+        document.getElementById("signupError").style.display = "block";
+        return;
+      }
+
+      const newUser = { username, email, phone, password };
+      users.push(newUser);
+      localStorage.setItem("users", JSON.stringify(users));
+
+      alert("Signup successful!");
+      showLogin();
+    });
+
+    // Admin Login logic
+    adminForm.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const adminUsername = document.getElementById("adminUsername").value.trim();
+      const adminPassword = document.getElementById("adminPassword").value.trim();
+      const validAdmin = adminUsername === "admin" && adminPassword === "admin123"; 
+
+      const admins = JSON.parse(localStorage.getItem("admins") || "[]");
+      const matchedAdmin = admins.find(a => a.adminUsername === adminUsername && a.adminPassword === adminPassword);
+
+    if (matchedAdmin) {
+      localStorage.setItem("loggedInAdmin", JSON.stringify(matchedAdmin));
+      alert("Admin Login successful!");
+      window.location.href = "../admin/admin-dashboard.html";
+    } else {
+      document.getElementById("adminError").style.display = "block";
+    }
+
+
+      if (validAdmin) {
+        localStorage.setItem("loggedInAdmin", JSON.stringify({ adminUsername }));
+        alert("Admin Login successful!");
+        window.location.href = "../admin/admin-dashboard.html";
+      } else {
+        document.getElementById("adminError").style.display = "block";
+      }
+    });
+  </script>
+
+</body>
+</html>
